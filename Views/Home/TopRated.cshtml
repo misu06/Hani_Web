@@ -1,0 +1,28 @@
+﻿@model List<MovieExplorer.Models.Movie>
+
+@{
+    ViewData["Title"] = "Top Rated Movies";
+}
+
+<h2 class="mb-4">🏆 Top Rated Movies</h2>
+
+<div class="row">
+    @foreach (var movie in Model)
+    {
+        <div class="col-md-3 mb-3">
+            <div class="card shadow-lg h-100">
+                <div class="card-body">
+                    <h5 class="card-title">@(movie.title ?? "N/A")</h5>
+                    <p class="card-text">
+                        <strong>⭐ Rating:</strong> @(movie.vote_average.HasValue ? movie.vote_average.Value.ToString("0.0") : "N/A")<br />
+                        <strong>📊 Votes:</strong> @(movie.vote_count.HasValue ? movie.vote_count.Value.ToString("N0") : "N/A")<br />
+                        <strong>🎬 Year:</strong> @(movie.release_date?.Split('/').Last() ?? "N/A")<br />
+                        <strong>🎬 Director:</strong> @(movie.director ?? "N/A")
+                    </p>
+                    <a asp-action="MovieDetails" asp-route-id="@movie.id"
+                       class="btn btn-warning btn-sm w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    }
+</div>

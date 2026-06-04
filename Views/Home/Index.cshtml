@@ -1,0 +1,91 @@
+﻿@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="bg-dark text-white text-center p-5 rounded shadow-lg mb-5"
+     style="background: linear-gradient(135deg, #141E30 0%, #243B55 100%);">
+    <h1 class="display-3 fw-bold">🎬 Movie Insights Explorer</h1>
+    <p class="lead mt-3">
+        Discover, Search and Explore Movies, Directors, Casts and Box Office Records.
+    </p>
+    <a asp-action="Dataset" class="btn btn-warning btn-lg mt-3 px-4">
+        Explore Dataset
+    </a>
+</div>
+
+<div class="row mb-5 g-4">
+    <div class="col-md-3">
+        <div class="card text-center shadow-lg border-0 p-4">
+            <h1 class="text-primary">@ViewBag.TotalMovies</h1>
+            <h5>Total Movies</h5>
+            <p class="text-muted">Movies in the dataset</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-lg border-0 p-4">
+            <h1 class="text-success">⭐ @ViewBag.AverageRating</h1>
+            <h5>Average Rating</h5>
+            <p class="text-muted">Overall rating</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-lg border-0 p-4">
+            <h1 class="text-info">💰 @ViewBag.TotalRevenue</h1>
+            <h5>Total Revenue</h5>
+            <p class="text-muted">Box office collection</p>
+        </div>
+    </div>
+
+    <div class="col-md-3">
+        <div class="card text-center shadow-lg border-0 p-4">
+            <h1 class="text-warning">⏱️ @ViewBag.AverageRuntime min</h1>
+            <h5>Average Runtime</h5>
+            <p class="text-muted">Movie duration</p>
+        </div>
+    </div>
+</div>
+
+<h2 class="text-center mb-4">Quick Navigation</h2>
+<div class="row g-4">
+    <div class="col-lg-3 col-md-6">
+        <a asp-action="Dataset" class="text-decoration-none text-dark">
+            <div class="card text-center shadow-lg border-0 p-4">
+                <h1>🎬</h1>
+                <h4>Dataset View</h4>
+                <p>Browse all movies in multiple views</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a asp-action="Search" class="text-decoration-none text-dark">
+            <div class="card text-center shadow-lg border-0 p-4">
+                <h1>🔍</h1>
+                <h4>Search Movies</h4>
+                <p>Search by title, genre, director or rating</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a asp-action="TopRated" class="text-decoration-none text-dark">
+            <div class="card text-center shadow-lg border-0 p-4">
+                <h1>🏆</h1>
+                <h4>Top Rated</h4>
+                <p>Highest rated movies</p>
+            </div>
+        </a>
+    </div>
+
+    <div class="col-lg-3 col-md-6">
+        <a asp-action="HighestGrossing" class="text-decoration-none text-dark">
+            <div class="card text-center shadow-lg border-0 p-4">
+                <h1>💰</h1>
+                <h4>Highest Grossing</h4>
+                <p>Box office blockbusters</p>
+            </div>
+        </a>
+    </div>
+</div>

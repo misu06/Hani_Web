@@ -1,0 +1,206 @@
+﻿@model MovieExplorer.Models.Movie
+
+@{
+    ViewData["Title"] = Model?.title ?? "Movie Details";
+}
+
+<div class="container mt-4">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item"><a asp-action="Index">Home</a></li>
+            <li class="breadcrumb-item"><a asp-action="Dataset">Dataset</a></li>
+            <li class="breadcrumb-item active">@(Model?.title ?? "Movie Details")</li>
+        </ol>
+    </nav>
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-dark text-white">
+            <h1 class="display-5">@(Model?.title ?? "N/A")</h1>
+            <p class="lead">@(Model?.original_title ?? "N/A")</p>
+            @if (!string.IsNullOrEmpty(Model?.tagline))
+            {
+                <p class="fst-italic">"@Model.tagline"</p>
+            }
+        </div>
+
+        <div class="card-body">
+            <div class="row">
+                <div class="col-md-8">
+                    <h3>📖 Overview</h3>
+                    <p class="lead">@(Model?.overview ?? "No overview available.")</p>
+
+                    <hr />
+
+                    <div class="row">
+                        <div class="col-md-6">
+                            <h4>Movie Info</h4>
+                            <table class="table table-borderless">
+                                <tr>
+                                    <th width="40%">⭐ Rating:</th>
+                                    <td>
+                                        <strong>
+                                            @(Model?.vote_average.HasValue == true
+                                                ? Model.vote_average.Value.ToString("0.0")
+                                                : "N/A")
+                                        </strong>
+                                        (@(Model?.vote_count.HasValue == true
+                                                                                    ? Model.vote_count.Value.ToString("N0")
+                                                                                    : "0") votes)
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>💰 Budget:</th>
+                                    <td>
+                                        @if (Model?.budget.HasValue == true && Model.budget.Value > 0)
+                                        {
+                                            @Model.budget.Value.ToString("C0")
+                                        }
+                                        else
+                                        {
+                                            @:N/A
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>💰 Revenue:</th>
+                                    <td>
+                                        @if (Model?.revenue.HasValue == true && Model.revenue.Value > 0)
+                                        {
+                                            @Model.revenue.Value.ToString("C0")
+                                        }
+                                        else
+                                        {
+                                            @:N/A
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>💵 Profit:</th>
+                                    <td class="text-success">
+                                        @if (Model?.revenue.HasValue == true && Model?.budget.HasValue == true &&
+                                             Model.revenue.Value > 0 && Model.budget.Value > 0)
+                                        {
+                                            @((Model.revenue.Value - Model.budget.Value).ToString("C0"))
+                                        }
+                                        else
+                                        {
+                                            @:N/A
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>🎬 Runtime:</th>
+                                    <td>
+                                        @if (Model?.runtime.HasValue == true && Model.runtime.Value > 0)
+                                        {
+                                            @($"{Model.runtime.Value} minutes")
+                                        }
+                                        else
+                                        {
+                                            @:N/A
+                                        }
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <th>📅 Release Date:</th>
+                                    <td>@(Model?.release_date ?? "N/A")</td>
+                                </tr>
+                                <tr>
+                                    <th>🎭 Genres:</th>
+                                    <td>@(Model?.genres ?? "N/A")</td>
+                                </tr>
+                                <tr>
+                                    <th>🎬 Director:</th>
+                                    <td>@(Model?.director ?? "N/A")</td>
+                                </tr>
+                                <tr>
+                                    <th>✅ Status:</th>
+                                    <td>@(Model?.status ?? "N/A")</td>
+                                </tr>
+                            </table>
+                        </div>
+
+                        <div class="col-md-6">
+                            <h4>🎭 Top Cast</h4>
+                            <div class="bg-light p-3 rounded">
+                                @if (!string.IsNullOrEmpty(Model?.cast))
+                                {
+                                    var castList = Model.cast.Split(' ');
+                                    <ul class="list-unstyled">
+                                        @foreach (var actor in castList.Take(8))
+                                        {
+                                            <li>🎬 @actor</li>
+                                        }
+                                    </ul>
+                                }
+                                else
+                                {
+                                    <p>No cast information available.</p>
+                                }
+                            </div>
+
+                            <h4 class="mt-3">🔑 Keywords</h4>
+                            <div class="bg-light p-3 rounded">
+                                @if (!string.IsNullOrEmpty(Model?.keywords))
+                                {
+                                    var keywordList = Model.keywords.Split(' ');
+                                    foreach (var keyword in keywordList.Take(10))
+                                    {
+                                        <span class="badge bg-secondary me-1 p-2">@keyword</span>
+                                    }
+                                }
+                                else
+                                {
+                                    <p>No keywords available.</p>
+                                }
+                            </div>
+
+                            @if (!string.IsNullOrEmpty(Model?.homepage) && Model.homepage != "#")
+                            {
+                                <h4 class="mt-3">🔗 Official Website</h4>
+                                <a href="@Model.homepage" target="_blank" class="btn btn-outline-primary">
+                                    Visit Website
+                                </a>
+                            }
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4">
+                    <div class="card bg-light">
+                        <div class="card-body text-center">
+                            <h1 class="display-1">🎬</h1>
+                            <h3>Quick Stats</h3>
+                            <hr />
+                            <div class="display-6 text-warning">
+                                ⭐ @(Model?.vote_average.HasValue == true
+                                                                    ? Model.vote_average.Value.ToString("0.0")
+                                                                    : "N/A")
+                            </div>
+                            <p>Average Rating</p>
+                            <div class="display-6 text-success">💰</div>
+                            <p>
+                                @(Model?.revenue.HasValue == true && Model.revenue.Value > 0
+                                    ? (Model.revenue.Value / 1000000).ToString("F0") + "M USD"
+                                    : "N/A")
+                            </p>
+                            <div class="display-6 text-info">⏱️</div>
+                            <p>
+                                @(Model?.runtime.HasValue == true && Model.runtime.Value > 0
+                                    ? $"{Model.runtime.Value} minutes"
+                                    : "N/A")
+                            </p>
+                            <div class="display-6 text-primary">🎬</div>
+                            <p>@(Model?.director ?? "N/A")</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card-footer">
+            <a asp-action="Dataset" class="btn btn-secondary">← Back to Dataset</a>
+            <a asp-action="Search" class="btn btn-primary">🔍 Search More</a>
+        </div>
+    </div>
+</div>

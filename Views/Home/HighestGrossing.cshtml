@@ -1,0 +1,52 @@
+﻿@model List<MovieExplorer.Models.Movie>
+
+@{
+    ViewData["Title"] = "Highest Grossing Movies";
+}
+
+<h2 class="mb-4">💰 Highest Grossing Movies</h2>
+
+<div class="table-responsive">
+    <table class="table table-striped table-hover">
+        <thead class="table-dark">
+            <tr>
+                <th>Rank</th>
+                <th>Title</th>
+                <th>Director</th>
+                <th>Revenue</th>
+                <th>Budget</th>
+                <th>Profit</th>
+                <th>Rating</th>
+                <th>Year</th>
+                <th>Details</th>
+            </tr>
+        </thead>
+        <tbody>
+            @{
+                int rank = 1;
+            }
+            @foreach (var movie in Model)
+            {
+                <tr>
+                    <td>#@rank</td>
+                    <td><strong>@(movie.title ?? "N/A")</strong></td>
+                    <td>@(movie.director ?? "N/A")</td>
+                    <td class="text-success">@(movie.revenue.HasValue && movie.revenue.Value > 0 ? movie.revenue.Value.ToString("C0") : "N/A")</td>
+                    <td>@(movie.budget.HasValue && movie.budget.Value > 0 ? movie.budget.Value.ToString("C0") : "N/A")</td>
+                    <td class="text-primary">
+                        @(movie.revenue.HasValue && movie.budget.HasValue && movie.revenue.Value > 0 && movie.budget.Value > 0
+                            ? (movie.revenue.Value - movie.budget.Value).ToString("C0")
+                            : "N/A")
+                    </td>
+                    <td>⭐ @(movie.vote_average.HasValue ? movie.vote_average.Value.ToString("0.0") : "N/A")</td>
+                    <td>@(movie.release_date?.Split('/').Last() ?? "N/A")</td>
+                    <td>
+                        <a asp-action="MovieDetails" asp-route-id="@movie.id"
+                           class="btn btn-sm btn-info">View</a>
+                    </td>
+                </tr>
+                rank++;
+            }
+        </tbody>
+    </table>
+</div>
